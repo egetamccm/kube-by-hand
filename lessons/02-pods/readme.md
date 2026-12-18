@@ -1,20 +1,84 @@
-# Deploy `nginx-basics` Pod
+# Lesson 2: Your First Pod
 
-This guide covers creating the namespace, applying the Pod manifest, and verifying the deployment using the `k` (`kubectl`) alias.
+## Goal
 
-## Apply and Verify Commands
+Create an Nginx Pod, inspect its status and logs, and test the application from
+inside its container. The manifest defines a standalone Pod, not a Deployment.
 
-Run the following block to create the namespace, deploy the Pod, and verify its status:
+## Prerequisites
 
-```bash
-k create namespace kube-by-hand
-k apply -f nginx-pod.yaml
-k get pods -n kube-by-hand --show-labels
+Connect to the sandbox and run these commands from the repository root in the
+VM. The `kube-by-hand` namespace from lesson 1 must exist. To create it or
+confirm its desired state without an `AlreadyExists` error, run:
+
+```sh
+sudo kubectl apply -f lessons/01-namespaces/namespace.yaml
 ```
 
-## What Each Command Does
+## Apply the Pod
 
-* **`k create namespace kube-by-hand`**: Creates an isolated logical namespace named `kube-by-hand` in your cluster to organize your resources. *(Note: This will return an `AlreadyExists` error if the namespace was previously created).*
-* **`k apply -f nginx-pod.yaml`**: Reads the `nginx-pod.yaml` manifest file and instructs Kubernetes to create (or update) the `nginx-basics` Pod inside the specified namespace.
-* **`k get pods -n kube-by-hand --show-labels`**: Lists all Pods running in the `kube-by-hand` namespace, displaying their readiness status (`1/1`), current state (`Running`), and attached metadata labels (`app=nginx-basics`).
+```sh
+sudo kubectl apply --dry-run=server -f lessons/02-pods/pod.yaml
+```
+
+The API server validates the manifest without creating the Pod.
+
+```sh
+sudo kubectl apply -f lessons/02-pods/pod.yaml
+```
+
+This creates `nginx-basics` in the namespace named in the manifest, or updates
+it where Kubernetes permits changes to a standalone Pod.
+
+## Inspect and Verify
+
+```sh
+sudo kubectl get pods -n kube-by-hand -o wide --show-labels
+```
+
+This lists Pods in the namespace, including their readiness, status, node, IP,
+and labels. A healthy Pod should eventually show `1/1` and `Running`.
+
+```sh
+sudo kubectl wait -n kube-by-hand --for=condition=Ready pod/nginx-basics --timeout=120s
+```
+
+This waits for Kubernetes to report the Pod as ready, or fails after two minutes.
+
+```sh
+sudo kubectl describe pod nginx-basics -n kube-by-hand
+```
+
+This shows Pod details and events, which are useful when scheduling or startup
+fails.
+
+```sh
+sudo kubectl logs nginx-basics -n kube-by-hand
+```
+
+This displays the container's logs.
+
+```sh
+sudo kubectl exec -n kube-by-hand nginx-basics -- wget -qO- http://127.0.0.1/
+```
+
+This runs `wget` inside the container and requests Nginx on its own loopback
+address. The output should include the Nginx welcome page; it does not test
+access from outside the Pod.
+
+## Questions
+
+1. What is the difference between a Pod and a container?
+2. Which node is running the Pod?
+3. What do the `READY` and `STATUS` columns mean?
+4. What different information do `describe` and `logs` provide?
+
+## Cleanup
+
+```sh
+sudo kubectl delete -f lessons/02-pods/pod.yaml
+```
+
+This deletes only the Pod defined in the manifest. The namespace remains for
+later lessons. A standalone Pod is not automatically recreated after deletion.
 
