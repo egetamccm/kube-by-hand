@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: nginx-basics
+  namespace: kube-by-hand
+  labels:
+    app: nginx-basics
+spec: 
+ containers:
+ - name: nginx
+   image: nginx:1.27-alpine
+   ports: 
+   - containerPort: 80
