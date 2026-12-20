@@ -68,10 +68,46 @@ access from outside the Pod.
 
 ## Questions
 
-1. What is the difference between a Pod and a container?
-2. Which node is running the Pod?
-3. What do the `READY` and `STATUS` columns mean?
-4. What different information do `describe` and `logs` provide?
+<details>
+<summary>1. What is the difference between a Pod and a container?</summary>
+
+A Pod is the smallest deployable Kubernetes object. It represents a logical
+host containing one or more containers that share networking and storage
+resources. Kubernetes manages the Pod; containers run inside it.
+
+</details>
+
+<details>
+<summary>2. Which node is running the Pod?</summary>
+
+The `NODE` column in `kubectl get pods -o wide` shows the assigned Node.
+
+</details>
+
+<details>
+<summary>3. What do the <code>READY</code> and <code>STATUS</code> columns mean?</summary>
+
+`READY` shows how many containers in the Pod are ready, for example `1/1`.
+`STATUS` describes the Pod lifecycle state, such as `Running`, `Pending`, or
+`CrashLoopBackOff`.
+
+</details>
+
+<details>
+<summary>4. What different information do <code>describe</code> and <code>logs</code> provide?</summary>
+
+`kubectl describe pod` shows the Pod specification, scheduling information,
+container states, conditions, and Events. `kubectl logs` shows application
+output from the container process itself.
+
+</details>
+
+## Official References
+
+- [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)
+- [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+- [`kubectl describe`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_describe/)
+- [`kubectl logs`](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/)
 
 ## Cleanup
 

@@ -71,10 +71,33 @@ from other namespaces.
 
 ## Questions
 
-1. What does a ClusterIP provide that a Pod IP does not?
-2. How does the Service find the selected Pods?
-3. Why does the Service continue working when a Pod is deleted and replaced?
-4. What is the relationship among Service port, targetPort, and containerPort?
+<details>
+<summary>1. What does a ClusterIP provide that a Pod IP does not?</summary>
+
+A Pod IP identifies one Pod and can change when the Pod is recreated. A ClusterIP is a stable virtual IP that remains available while the Service exists.
+
+</details>
+
+<details>
+<summary>2. How does the Service find the selected Pods?</summary>
+
+The Service selector matches Pod labels. Kubernetes places matching ready Pods in an EndpointSlice, and the Service routes traffic to those Pod addresses.
+
+</details>
+
+<details>
+<summary>3. Why does the Service continue working when a Pod is deleted and replaced?</summary>
+
+The Service keeps a stable IP and discovers replacement Pods through its selector and EndpointSlices. Clients continue using the Service instead of a Pod IP.
+
+</details>
+
+<details>
+<summary>4. What is the relationship among <code>port</code>, <code>targetPort</code>, and <code>containerPort</code>?</summary>
+
+Clients connect to the Service's `port`. Kubernetes forwards that traffic to `targetPort`, which is the port the container listens on and usually matches `containerPort`.
+
+</details>
 
 ## Cleanup
 

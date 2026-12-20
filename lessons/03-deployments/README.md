@@ -67,9 +67,37 @@ count. The watch may begin after the replacement is already running. Press
 
 ## Questions
 
-1. What are the roles of the Deployment, ReplicaSet, and Pod?
-2. What happened after you deleted the Pod, and why?
-3. Why must the selector match the Pod template's labels?
+<details>
+<summary>1. What are the roles of the Deployment, ReplicaSet, and Pod?</summary>
+
+A Deployment declares the desired application state and manages rollouts. Its
+ReplicaSet creates and maintains the desired Pods. Pods are the running workload
+units that contain the containers.
+
+</details>
+
+<details>
+<summary>2. What happened after you deleted the Pod, and why?</summary>
+
+The ReplicaSet observed that the actual Pod count was below its desired count
+and created a replacement. This follows the workload's reconciliation behavior.
+
+</details>
+
+<details>
+<summary>3. Why must the selector match the Pod template's labels?</summary>
+
+The Deployment selector identifies the Pods controlled by its ReplicaSet, while
+the Pod template supplies the labels attached to newly created Pods. In the
+`apps/v1` API they must match, and the selector is immutable after creation.
+
+</details>
+
+## Official References
+
+- [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- [ReplicaSets](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
+- [Pods](https://kubernetes.io/docs/concepts/workloads/pods/)
 
 ## Cleanup
 
