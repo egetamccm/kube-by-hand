@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: kube-by-hand
+data: 
+  APP_MODE: learning
+  APP_MESSAGE: configuration-from-configmap
+  message.txt: |
+    Hello from a ConfigMap volume.
