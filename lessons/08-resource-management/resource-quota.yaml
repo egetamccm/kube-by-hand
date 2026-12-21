@@ -4,9 +4,9 @@ metadata:
   name: kube-by-hand-quota
   namespace: kube-by-hand
 spec:
-  hard: 
+  hard:
     pods: "4"
-    request.cpu: "500m"
-    request.memory: "256Mi"
+    requests.cpu: "500m"
+    requests.memory: "256Mi"
     limits.cpu: "1"
     limits.memory: "512Mi"
