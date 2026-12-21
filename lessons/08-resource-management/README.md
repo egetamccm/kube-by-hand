@@ -64,6 +64,87 @@ sudo kubectl get pod resource-demo -n kube-by-hand -o jsonpath='{range .spec.con
 The pod requests CPU and memory from the scheduler and is limited to the defined
 container resource ceilings.
 
+### Verify Node Capacity and Pod Scheduling
+
+```sh
+sudo kubectl describe node | sed -n '/Allocated resources:/,/Events:/p'
+sudo kubectl get pod resource-demo -n kube-by-hand -o jsonpath='{.status.qosClass}{"\n"}'
+sudo kubectl get pod resource-demo -n kube-by-hand -o yaml | grep -A8 'resources:'
+```
+
+- `describe node` shows allocatable CPU/memory and the requests and limits already
+  reserved by scheduled Pods.
+- The QoS output distinguishes the resource request/limit class. This Pod uses
+  matching and explicit values, so it should be `Burstable` rather than
+  `Guaranteed` or `BestEffort`.
+- The YAML resource block confirms the exact container values used for scheduling
+  and enforcement.
+
+A request is used by the scheduler. A limit is enforced by the container runtime
+and does not change the Pod's scheduler accounting.
+
+### Verify LimitRange Defaulting
+
+Create a small Pod without resource fields:
+
+```sh
+sudo kubectl run limitrange-test -n kube-by-hand --image=nginx:1.27-alpine
+sudo kubectl get pod limitrange-test -n kube-by-hand -o jsonpath='{range .spec.containers[*]}{.name}{" requests="}{.resources.requests}{" limits="}{.resources.limits}{"\n"}{end}'
+sudo kubectl describe pod limitrange-test -n kube-by-hand | sed -n '/Containers:/,/Conditions:/p'
+```
+
+The LimitRange should add the default request and limit values automatically.
+This proves admission can mutate a Pod before the API server stores it.
+
+Remove the test Pod:
+
+```sh
+sudo kubectl delete pod limitrange-test -n kube-by-hand
+```
+
+### Test ResourceQuota Usage
+
+Apply the normal and quota-test Pods separately:
+
+```sh
+sudo kubectl apply -f lessons/08-resource-management/pod-with-resources.yaml
+sudo kubectl describe resourcequota kube-by-hand-quota -n kube-by-hand
+sudo kubectl apply --dry-run=server -f lessons/08-resource-management/quota-test-pod.yaml
+sudo kubectl apply -f lessons/08-resource-management/quota-test-pod.yaml
+```
+
+The first `describe` shows usage after `resource-demo` exists. The server dry-run
+validates the quota-test manifest, but it is not an admission test against
+current usage. The real apply tests quota admission.
+
+Check the result:
+
+```sh
+sudo kubectl get pod quota-test -n kube-by-hand
+sudo kubectl describe resourcequota kube-by-hand-quota -n kube-by-hand
+sudo kubectl get events -n kube-by-hand --sort-by='.lastTimestamp'
+```
+
+The quota should show CPU/memory request and limit usage after the normal Pod,
+and the second Pod should be rejected if the aggregate requests or limits exceed
+its hard limits.
+
+## Test CPU and Memory Behavior
+
+CPU and memory behave differently under pressure:
+
+- CPU above the limit is throttled by the kernel; the container is not normally
+  killed for CPU throttling.
+- Memory above the limit can trigger an OOM kill, and the kubelet may restart
+  the container according to its restart policy.
+
+Inspect a running container's resources and status:
+
+```sh
+sudo kubectl get pod resource-demo -n kube-by-hand -o jsonpath='{range .status.containerStatuses[*]}{.name}{" ready="}{.ready}{" restarts="}{.restartCount}{" state="}{.state}{" lastState="}{.lastState}{"\n"}{end}'
+sudo kubectl describe pod resource-demo -n kube-by-hand | grep -A8 -B2 'Limits:'
+```
+
 ## Test the Quota
 
 The `quota-test-pod.yaml` manifest requests resources that intentionally push
