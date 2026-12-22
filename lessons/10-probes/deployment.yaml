@@ -44,4 +44,4 @@ spec:
              port: 80
            initialDelaySeconds: 2
            periodSeconds: 5
-           failureThreshod: 3
+           failureThreshold: 3
