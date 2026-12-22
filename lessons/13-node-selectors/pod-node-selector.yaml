@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: selector-demo
+  namespace: kube-by-hand
+spec:
+  nodeSelector:
+    learning.kube-by-hand.dev/pool: training
+  containers:
+    - name: nginx
+      image: nginx
