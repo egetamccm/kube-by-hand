@@ -27,6 +27,6 @@ spec:
          readinessProbe:
            httpGet:
              path: /
-             prot: 80
+             port: 80
            initialDelaySeconds: 2
            periodSeconds: 5 
