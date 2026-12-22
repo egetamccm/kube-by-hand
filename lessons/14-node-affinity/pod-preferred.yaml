@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: affinity-preferred
+  namespace: kube-by-hand
+spec:
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 50
+          preference:
+            matchExpressions:
+              - key: learning.kube-by-hand.dev/affinity
+                operator: In
+                values:
+                  - training
+  containers:
+    - name: nginx
+      image: nginx
