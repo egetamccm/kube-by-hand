@@ -33,14 +33,14 @@ spec:
             failureThreshold: 12
           livenessProbe: 
             httpGet: 
-              path: /not-live 
+              path: /#/not-live
               port: 80
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
            httpGet: 
-             path: /not-ready
+             path: /#/not-ready
              port: 80
            initialDelaySeconds: 2
            periodSeconds: 5
