@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: with-toleration
+  namespace: kube-by-hand
+spec:
+  tolerations:
+    - key: learning.kube-by-hand.dev/dedicated
+      operator: Equal
+      value: training
+      effect: NoSchedule
+  containers:
+    - name: nginx
+      image: nginx
