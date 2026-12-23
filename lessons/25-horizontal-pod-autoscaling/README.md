@@ -130,7 +130,7 @@ spec:
           memory: 64Mi
 ```
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifests available in the environment configured to access your cluster.
 
 ```sh
 sudo kubectl create namespace hpa-lab

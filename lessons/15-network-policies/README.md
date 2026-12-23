@@ -38,7 +38,7 @@ Define a `networking.k8s.io/v1` NetworkPolicy named `allow-web` in the
 `Ingress` policy type, and allow TCP port 80 from Pods in the same namespace
 labeled `access: allowed`.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifest available in the environment configured to access your cluster.
 
 ## Create the Test Pods
 

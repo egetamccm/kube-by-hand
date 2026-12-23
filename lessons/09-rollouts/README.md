@@ -8,8 +8,8 @@ good revision.
 
 ## Prerequisites
 
-Create `lessons/09-rollouts/deployment.yaml` on your computer, commit and push
-it, then pull the changes into the VM.
+Create `lessons/09-rollouts/deployment.yaml` and make it available in the
+environment configured to access your cluster.
 
 The namespace and `nginx-web` Service from earlier lessons must exist.
 

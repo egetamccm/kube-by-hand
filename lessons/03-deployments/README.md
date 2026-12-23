@@ -7,9 +7,9 @@ work together to maintain the desired number of replicas.
 
 ## Prerequisites
 
-Write `lessons/03-deployments/deployment.yaml` on your computer, then commit
-and push it with this README. Pull the changes into the VM's existing checkout.
-Run the Kubernetes commands below from the repository root in the VM.
+Write `lessons/03-deployments/deployment.yaml` and make it available in the
+environment configured to access your disposable cluster. Run the Kubernetes
+commands below from the repository root in that environment.
 
 The namespace from lesson 1 must exist:
 

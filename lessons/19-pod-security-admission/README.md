@@ -48,7 +48,7 @@ both in `pod-security-lab` and running `sleep 3600`:
   all Linux capabilities dropped. Disable automatic ServiceAccount token
   mounting because the Pod does not need API access.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifests available in the environment configured to access your cluster.
 
 ## Enforce the Restricted Standard
 

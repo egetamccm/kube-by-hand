@@ -36,7 +36,7 @@ It should define a one-replica Deployment named `crash-demo` in
 run a shell command that prints `ERROR: required configuration is missing` to
 standard error, then exits with status 1.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifest available in the environment configured to access your cluster.
 
 ## Reproduce the Failure
 

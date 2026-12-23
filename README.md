@@ -12,16 +12,16 @@ only resources you created for the exercise. Some labs deliberately break
 workloads or disrupt a node; do not run them on a company or production
 cluster without the appropriate authorization and procedures.
 
-The examples were developed using a remote single-node K3s sandbox. Commands
-in the lessons use `sudo kubectl` inside that VM; adapt the access method to
-your own cluster. A single node cannot demonstrate resilience across hosts.
-Some exercises require additional capabilities, such as a working metrics
-API or a network plugin that enforces NetworkPolicies.
+Use a disposable cluster and adapt the commands to your environment. The
+lessons use `sudo kubectl`; omit `sudo` if your setup does not require it.
+A single node cannot demonstrate resilience across hosts. Some exercises
+require additional capabilities, such as a working metrics API or a network
+plugin that enforces NetworkPolicies.
 
 ## Lessons
 
 1. [Namespaces](lessons/01-namespaces/README.md)
-2. [Pods](lessons/02-pods/README.md)
+2. [Pods](lessons/02-pods/readme.md)
 3. [Deployments](lessons/03-deployments/README.md)
 4. [Services](lessons/04-services/README.md)
 5. [ConfigMaps](lessons/05-configmaps/README.md)

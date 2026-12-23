@@ -34,8 +34,8 @@ the namespace and everything inside it.
 On your local computer, create `pod.yaml` in this lesson's directory. Define a
 Pod named `api-client` in `rbac-lab`, set `serviceAccountName` to `pod-reader`,
 and run the image `curlimages/curl:8.12.1` with the command `sleep 3600`.
-Leave automatic ServiceAccount token mounting enabled. Commit and push your
-work, then pull the repository into the VM.
+Leave automatic ServiceAccount token mounting enabled. Make the manifest
+available in the environment configured to access your cluster.
 
 ## Create the Workload
 
@@ -55,7 +55,7 @@ If the Pod is not Ready, inspect its Events with
 
 ## Make API Requests
 
-Define this helper in your VM shell. It runs curl inside the Pod, verifies the
+Define this helper in the shell where you run kubectl. It runs curl inside the Pod, verifies the
 API server's certificate using the mounted CA, passes the token to curl on
 standard input, discards the response body, and prints only the HTTP status.
 Do not use `set -x` or curl's verbose options with this helper.

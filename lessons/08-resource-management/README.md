@@ -14,9 +14,9 @@ Create these files on your computer:
 - `lessons/08-resource-management/pod-with-resources.yaml`
 - `lessons/08-resource-management/quota-test-pod.yaml`
 
-Commit and push them, then pull the changes into the VM.
+Make the files available in the environment configured to access your cluster.
 
-Run commands below from the repository root in the VM.
+Run commands below from the repository root in that environment.
 
 ## Install Namespace Policies
 

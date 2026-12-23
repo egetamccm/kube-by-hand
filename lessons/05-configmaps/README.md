@@ -13,9 +13,9 @@ Create these files on your computer:
 - `lessons/05-configmaps/configmap.yaml`
 - `lessons/05-configmaps/pod.yaml`
 
-Commit and push them, then pull the changes into the VM.
+Make the files available in the environment configured to access your cluster.
 
-Run the commands below from the repository root in the VM. The
+Run the commands below from the repository root in that environment. The
 `kube-by-hand` namespace must exist:
 
 ```sh

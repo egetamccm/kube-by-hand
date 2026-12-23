@@ -44,9 +44,9 @@ spec:
       targetPort: 80
 ```
 
-Commit and push your work, then pull it into the VM. Before creating the
-namespace, confirm it does not already exist. Stop if it does: cleanup deletes
-the namespace and everything in it.
+Make the manifest available in the environment configured to access your
+cluster. Before creating the namespace, confirm it does not already exist. Stop
+if it does: cleanup deletes the namespace and everything in it.
 
 ```sh
 sudo kubectl get nodes

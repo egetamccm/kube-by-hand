@@ -12,7 +12,7 @@ waiting for scheduling, image download, or other setup. The status alone does
 not identify the cause; inspect the Pod's conditions and Events.
 
 This exercise deliberately requests a node label that does not exist in the
-single-node sandbox. It does not modify any node labels.
+disposable cluster. It does not modify any node labels.
 
 ## Create the Workload
 
@@ -42,9 +42,10 @@ spec:
           command: ["sleep", "3600"]
 ```
 
-Commit and push your work, then pull it into the VM. Use only a disposable
-cluster. Stop if the namespace already exists; cleanup deletes it and all its
-contents. Check that no node has the requested key and value before continuing.
+Make the manifest available in the environment configured to access your
+cluster. Use only a disposable cluster. Stop if the namespace already exists;
+cleanup deletes it and all its contents. Check that no node has the requested
+key and value before continuing.
 
 ```sh
 sudo kubectl get nodes --show-labels

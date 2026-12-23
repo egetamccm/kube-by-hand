@@ -14,7 +14,7 @@ with a matching taint. A toleration does not guarantee placement on that node.
 They are used to keep ordinary workloads away from certain nodes, such as
 nodes reserved for workloads with specialized hardware or operational needs.
 
-This exercise uses the disposable, single-node sandbox. A `NoSchedule` taint
+Use a disposable single-node cluster for this exercise. A `NoSchedule` taint
 does not evict existing Pods, but it can block any new Pod without a matching
 toleration, including replacement system Pods. Remove the taint promptly when
 you finish or if you need to stop early. Do not run this exercise on a company
@@ -23,11 +23,15 @@ cluster without following its maintenance procedures.
 ## Prerequisites
 
 Complete the previous lesson's cleanup and verify the node is Ready and
-schedulable:
+schedulable. In a disposable single-node cluster, list the nodes and replace
+the placeholder with the lab node's name. Keep the same shell for commands
+that use `NODE`:
 
 ```sh
-sudo kubectl get node instabox-homelab-sandbox
-sudo kubectl describe node instabox-homelab-sandbox
+sudo kubectl get nodes
+NODE='REPLACE_WITH_DISPOSABLE_NODE_NAME'
+sudo kubectl get node "$NODE"
+sudo kubectl describe node "$NODE"
 ```
 
 The node should show `Ready`, not `SchedulingDisabled`. Check that it does not
@@ -43,14 +47,14 @@ On your local computer, create two Pod manifests under this directory:
   `learning.kube-by-hand.dev/dedicated`, value `training`, and effect
   `NoSchedule`.
 
-Commit and push your manifests, then pull the repository into the VM. Do not
-set `spec.nodeName`; that bypasses normal scheduler placement.
+Make the manifests available in the environment configured to access your
+cluster. Do not set `spec.nodeName`; that bypasses normal scheduler placement.
 
 ## Add a Taint
 
 ```sh
-sudo kubectl taint node instabox-homelab-sandbox learning.kube-by-hand.dev/dedicated=training:NoSchedule
-sudo kubectl describe node instabox-homelab-sandbox
+sudo kubectl taint node "$NODE" learning.kube-by-hand.dev/dedicated=training:NoSchedule
+sudo kubectl describe node "$NODE"
 ```
 
 Find the taint in the node's `Taints` field. Existing Pods should continue
@@ -80,10 +84,10 @@ Run this even if the exercise is interrupted. Only remove the taint you added
 for this exercise:
 
 ```sh
-sudo kubectl taint node instabox-homelab-sandbox learning.kube-by-hand.dev/dedicated:NoSchedule-
+sudo kubectl taint node "$NODE" learning.kube-by-hand.dev/dedicated:NoSchedule-
 sudo kubectl delete -f lessons/12-taints-and-tolerations/pod-without-toleration.yaml --ignore-not-found
 sudo kubectl delete -f lessons/12-taints-and-tolerations/pod-with-toleration.yaml --ignore-not-found
-sudo kubectl describe node instabox-homelab-sandbox
+sudo kubectl describe node "$NODE"
 sudo kubectl get pods -A
 ```
 

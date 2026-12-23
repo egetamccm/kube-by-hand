@@ -13,9 +13,9 @@ Create these files on your computer:
 - `lessons/06-secrets/secret.yaml`
 - `lessons/06-secrets/pod.yaml`
 
-Commit and push them, then pull the changes into the VM.
+Make the files available in the environment configured to access your cluster.
 
-Run the commands below from the repository root in the VM:
+Run the commands below from the repository root in that environment:
 
 ```sh
 sudo kubectl apply -f lessons/01-namespaces/namespace.yaml

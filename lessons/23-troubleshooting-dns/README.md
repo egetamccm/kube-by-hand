@@ -44,9 +44,9 @@ spec:
       targetPort: 80
 ```
 
-Commit and push your work, then pull it into the VM. Use only a disposable
-cluster. Stop if the namespace already exists; cleanup deletes it and all its
-contents.
+Make the manifest available in the environment configured to access your
+cluster. Use only a disposable cluster. Stop if the namespace already exists;
+cleanup deletes it and all its contents.
 
 ```sh
 sudo kubectl get nodes
@@ -72,7 +72,8 @@ sudo kubectl get pods -n kube-system -l k8s-app=kube-dns
 The first lookup should return a name-not-found response: the Service is named
 `web`, not `website`. A DNS timeout or missing CoreDNS Pods indicates a
 different issue; inspect DNS health before attributing it to a typo. The fully
-qualified name above assumes the sandbox's default `cluster.local` domain.
+qualified name above assumes the `cluster.local` domain; adjust it if your
+cluster uses a different domain.
 
 ## Verify the Correct Name and Traffic
 

@@ -16,18 +16,21 @@ specialized hardware. A matching label does not guarantee scheduling: the node
 must also satisfy resource, taint, and other scheduling requirements.
 
 Unlike a taint, which can repel Pods without a matching toleration, a selector
-restricts the nodes eligible for the Pod that declares it. This lesson uses
-the disposable, single-node sandbox; it does not demonstrate placement across
-multiple nodes.
+restricts the nodes eligible for the Pod that declares it. Use a disposable
+single-node cluster; this lesson does not demonstrate placement across nodes.
 
 ## Prerequisites
 
 Complete Lesson 12's cleanup. Check that the node is Ready and schedulable,
-that the training taint is gone, and that the label key used below is absent:
+that the training taint is gone, and that the label key used below is absent.
+In a disposable single-node cluster, list the nodes and replace the placeholder
+with the lab node's name. Keep the same shell for commands that use `NODE`:
 
 ```sh
-sudo kubectl get node instabox-homelab-sandbox --show-labels
-sudo kubectl describe node instabox-homelab-sandbox
+sudo kubectl get nodes
+NODE='REPLACE_WITH_DISPOSABLE_NODE_NAME'
+sudo kubectl get node "$NODE" --show-labels
+sudo kubectl describe node "$NODE"
 ```
 
 The node should show `Ready`, not `SchedulingDisabled`. Stop if it already
@@ -41,7 +44,7 @@ directory. It should define an nginx Pod named `selector-demo` in the
 `learning.kube-by-hand.dev/pool: training`. Do not set `spec.nodeName`, which
 bypasses normal scheduler placement.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifest available in the environment configured to access your cluster.
 
 ## Observe a Pending Pod
 
@@ -60,8 +63,8 @@ when no node can currently run it.
 ## Label the Node
 
 ```sh
-sudo kubectl label node instabox-homelab-sandbox learning.kube-by-hand.dev/pool=training
-sudo kubectl get node instabox-homelab-sandbox --show-labels
+sudo kubectl label node "$NODE" learning.kube-by-hand.dev/pool=training
+sudo kubectl get node "$NODE" --show-labels
 sudo kubectl wait --for=condition=Ready pod/selector-demo -n kube-by-hand --timeout=120s
 sudo kubectl get pod selector-demo -n kube-by-hand -o wide
 ```
@@ -77,8 +80,8 @@ Only remove the label if you added it yourself:
 
 ```sh
 sudo kubectl delete -f lessons/13-node-selectors/pod-node-selector.yaml --ignore-not-found
-sudo kubectl label node instabox-homelab-sandbox learning.kube-by-hand.dev/pool-
-sudo kubectl get node instabox-homelab-sandbox --show-labels
+sudo kubectl label node "$NODE" learning.kube-by-hand.dev/pool-
+sudo kubectl get node "$NODE" --show-labels
 ```
 
 Confirm the training label is gone. Removing a label does not evict an

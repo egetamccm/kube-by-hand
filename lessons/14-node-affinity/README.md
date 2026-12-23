@@ -17,7 +17,7 @@ matching nodes a scheduling preference, but an otherwise eligible node can
 still be selected if it does not match. Other constraints, including taints
 and resource availability, also affect scheduling.
 
-This exercise uses the disposable single-node sandbox. It demonstrates a
+Use a disposable single-node cluster. This exercise demonstrates a
 missing required label and a nonmatching preference, but cannot compare the
 scheduler's choices between multiple nodes.
 
@@ -25,11 +25,15 @@ scheduler's choices between multiple nodes.
 
 Complete Lesson 13's cleanup. Check that the node is Ready and schedulable,
 that the Lesson 12 training taint is gone, and that this lesson's label is
-absent:
+absent. In a disposable single-node cluster, list the nodes and replace the
+placeholder with the lab node's name. Keep the same shell for commands that
+use `NODE`:
 
 ```sh
-sudo kubectl get node instabox-homelab-sandbox --show-labels
-sudo kubectl describe node instabox-homelab-sandbox
+sudo kubectl get nodes
+NODE='REPLACE_WITH_DISPOSABLE_NODE_NAME'
+sudo kubectl get node "$NODE" --show-labels
+sudo kubectl describe node "$NODE"
 ```
 
 The node should show `Ready`, not `SchedulingDisabled`. Stop if it already
@@ -48,7 +52,7 @@ both in the `kube-by-hand` namespace:
 Use `requiredDuringSchedulingIgnoredDuringExecution` for the required rule
 and `preferredDuringSchedulingIgnoredDuringExecution` for the preference.
 Do not set `spec.nodeName`, which bypasses normal scheduler placement.
-Commit and push your work, then pull the repository into the VM.
+Make the manifests available in the environment configured to access your cluster.
 
 ## Compare the Rules
 
@@ -71,8 +75,8 @@ and scheduling are separate steps.
 ## Satisfy the Required Rule
 
 ```sh
-sudo kubectl label node instabox-homelab-sandbox learning.kube-by-hand.dev/affinity=training
-sudo kubectl get node instabox-homelab-sandbox --show-labels
+sudo kubectl label node "$NODE" learning.kube-by-hand.dev/affinity=training
+sudo kubectl get node "$NODE" --show-labels
 sudo kubectl wait --for=condition=Ready pod/affinity-required -n kube-by-hand --timeout=120s
 sudo kubectl get pods -n kube-by-hand -o wide
 ```
@@ -88,8 +92,8 @@ Only remove the label if you added it yourself:
 ```sh
 sudo kubectl delete -f lessons/14-node-affinity/pod-required.yaml --ignore-not-found
 sudo kubectl delete -f lessons/14-node-affinity/pod-preferred.yaml --ignore-not-found
-sudo kubectl label node instabox-homelab-sandbox learning.kube-by-hand.dev/affinity-
-sudo kubectl get node instabox-homelab-sandbox --show-labels
+sudo kubectl label node "$NODE" learning.kube-by-hand.dev/affinity-
+sudo kubectl get node "$NODE" --show-labels
 ```
 
 Confirm the training label is gone. Changing the label does not evict an

@@ -16,7 +16,7 @@ container can do. They do not replace RBAC, network controls, or other layers
 of security. Some settings apply to the Pod, while others apply to individual
 containers.
 
-This exercise uses a disposable single-node sandbox and does not change the
+Use a disposable single-node cluster. This exercise does not change the
 node's settings. A read-only root filesystem does not make separately mounted
 volumes read-only.
 
@@ -45,7 +45,7 @@ a BusyBox Pod named `restricted-demo` in `security-context-lab` that runs
 - `automountServiceAccountToken: false`, since this Pod does not need API
   access.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifest available in the environment configured to access your cluster.
 
 ## Create the Pod
 

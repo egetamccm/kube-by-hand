@@ -11,8 +11,8 @@ different health signals:
 
 ## Prerequisites
 
-Create `lessons/10-probes/deployment.yaml` on your computer, commit and push it,
-then pull the changes into the VM.
+Create `lessons/10-probes/deployment.yaml` and make it available in the
+environment configured to access your cluster.
 
 Confirm the existing Deployment and Service:
 

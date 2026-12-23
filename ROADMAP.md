@@ -21,9 +21,8 @@ deferred Kubernetes work later.
 
 Lessons 1-25 cover foundational workloads, configuration, storage,
 scheduling, availability, access control, and container security. Lesson 15
-introduced NetworkPolicies, but enforcement could not be demonstrated on the
-InstaBox sandbox because its kernel lacks the required NFLOG support. Repeat
-that traffic test on a compatible cluster before considering it verified.
+introduced NetworkPolicies, but enforcement has not yet been verified. Repeat
+the traffic test on a compatible cluster before considering it verified.
 
 Recent troubleshooting and autoscaling labs:
 

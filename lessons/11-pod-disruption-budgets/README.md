@@ -5,11 +5,22 @@
 Protect replicated workloads during voluntary disruptions. This lesson shows
 how a PodDisruptionBudget (PDB) affects eviction and `kubectl drain` behavior.
 
-This is a one-node cluster. The exercise demonstrates PDB status and eviction
-accounting, but it cannot demonstrate cross-node high availability or
-successful replacement of evicted Pods onto another Node.
+This exercise assumes a disposable single-node cluster. It demonstrates PDB
+status and eviction accounting, but cannot demonstrate cross-node high
+availability or replacement of evicted Pods onto another node.
 
 ## Prerequisites
+
+Use a disposable single-node cluster. Draining a node affects workloads across
+namespaces; do not use a production or shared cluster for this exercise. List
+the nodes, then replace the placeholder with your lab node's name. Keep the
+same shell for the commands that use `NODE`:
+
+```sh
+sudo kubectl get nodes
+NODE='REPLACE_WITH_DISPOSABLE_NODE_NAME'
+sudo kubectl get node "$NODE"
+```
 
 On the local computer, create and type:
 
@@ -17,7 +28,7 @@ On the local computer, create and type:
 lessons/11-pod-disruption-budgets/pdb.yaml
 ```
 
-Commit and push it, then pull the repository into the VM.
+Make it available in the environment configured to access your cluster.
 
 Before applying the PDB, scale `nginx-web` to two replicas:
 
@@ -62,20 +73,21 @@ Use node drain for a real PDB exercise. `kubectl drain` uses API-initiated
 Drain the only node:
 
 ```sh
-sudo kubectl drain instabox-homelab-sandbox \
+sudo kubectl drain "$NODE" \
   --ignore-daemonsets \
   --delete-emptydir-data \
   --timeout=60s
 ```
 
-If another standalone Pod is listed as blocking the drain, as
-`kube-by-hand/configmap-demo` may be, inspect it before deleting it:
+If the standalone `kube-by-hand/configmap-demo` Pod from an earlier lesson is
+listed as blocking the drain, inspect it first. Delete it only if you created
+it for that lesson and no longer need it:
 
 ```sh
 sudo kubectl get pod configmap-demo -n kube-by-hand -o wide
 sudo kubectl delete pod configmap-demo -n kube-by-hand
-sudo kubectl uncordon instabox-homelab-sandbox
-sudo kubectl drain instabox-homelab-sandbox \
+sudo kubectl uncordon "$NODE"
+sudo kubectl drain "$NODE" \
   --ignore-daemonsets \
   --delete-emptydir-data \
   --timeout=60s
@@ -100,7 +112,7 @@ voluntary evictions are allowed.
 Restore the node:
 
 ```sh
-sudo kubectl uncordon instabox-homelab-sandbox
+sudo kubectl uncordon "$NODE"
 sudo kubectl get node,pod -n kube-by-hand
 ```
 
@@ -126,9 +138,9 @@ under the current PDB status and healthy Pod count.
 <details>
 <summary>3. Why is cross-node availability not demonstrated here?</summary>
 
-The sandbox has one Node. Replacements can not be scheduled on another Node,
-so the exercise demonstrates PDB accounting and eviction control rather than
-fault-tolerance across multiple Nodes.
+On a single-node cluster, replacements cannot be scheduled on another node, so
+the exercise demonstrates PDB accounting and eviction control rather than
+fault tolerance across multiple nodes.
 
 </details>
 
@@ -166,7 +178,7 @@ as an ongoing configuration.
 ## Cleanup
 
 ```sh
-sudo kubectl uncordon instabox-homelab-sandbox
+sudo kubectl uncordon "$NODE"
 sudo kubectl delete -f lessons/11-pod-disruption-budgets/pdb.yaml
 sudo kubectl scale deployment nginx-web -n kube-by-hand --replicas=1
 sudo kubectl rollout status deployment/nginx-web -n kube-by-hand --timeout=120s

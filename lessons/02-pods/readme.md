@@ -7,8 +7,8 @@ inside its container. The manifest defines a standalone Pod, not a Deployment.
 
 ## Prerequisites
 
-Connect to the sandbox and run these commands from the repository root in the
-VM. The `kube-by-hand` namespace from lesson 1 must exist. To create it or
+Run these commands from the repository root in an environment configured to
+access your disposable cluster. The `kube-by-hand` namespace from lesson 1 must exist. To create it or
 confirm its desired state without an `AlreadyExists` error, run:
 
 ```sh

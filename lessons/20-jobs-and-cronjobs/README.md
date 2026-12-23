@@ -16,9 +16,9 @@ A CronJob creates Jobs on a repeating schedule. It is useful for tasks such as
 periodic cleanup or reports. Scheduling is approximate: workloads should be
 designed to handle missed or duplicate runs safely.
 
-This lesson uses the disposable single-node sandbox and creates only short,
-non-destructive commands. Keep the VM running while waiting for the CronJob;
-an inactive or stopped sandbox cannot run scheduled work.
+Use a disposable single-node cluster. The lesson creates only short,
+non-destructive commands. Keep the cluster running while waiting for the
+CronJob; a stopped cluster cannot run scheduled work.
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ in `batch-lab` and using `busybox:1.36`:
   Pod template `app: scheduled-demo`, and set the Pod's restart policy to
   `Never`.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifests available in the environment configured to access your cluster.
 
 ## Run a One-Off Job
 

@@ -17,9 +17,9 @@ Create these files on your computer:
 - `lessons/07-storage/pvc.yaml`
 - `lessons/07-storage/pvc-pod.yaml`
 
-Commit and push them, then pull the changes into the VM.
+Make the files available in the environment configured to access your cluster.
 
-Run commands below from the repository root in the VM.
+Run commands below from the repository root in that environment.
 
 ## Part A: Container Filesystem and `emptyDir`
 
@@ -70,8 +70,8 @@ expected to survive recreation.
 
 ## Part B: PersistentVolumeClaim
 
-The sandbox may provision storage through K3s's default `local-path` StorageClass.
-Check it before requesting a claim:
+Available StorageClasses depend on your cluster. Check them before requesting
+a claim:
 
 ```sh
 sudo kubectl get storageclass

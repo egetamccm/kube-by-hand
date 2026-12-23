@@ -42,7 +42,7 @@ three YAML documents:
 - A RoleBinding named `pod-reader` in `rbac-lab` that binds the Role to the
   `pod-reader` ServiceAccount.
 
-Commit and push your work, then pull the repository into the VM.
+Make the manifest available in the environment configured to access your cluster.
 
 ## Check Before Granting Access
 
