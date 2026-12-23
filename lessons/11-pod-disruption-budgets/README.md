@@ -68,6 +68,22 @@ sudo kubectl drain instabox-homelab-sandbox \
   --timeout=60s
 ```
 
+If another standalone Pod is listed as blocking the drain, as
+`kube-by-hand/configmap-demo` may be, inspect it before deleting it:
+
+```sh
+sudo kubectl get pod configmap-demo -n kube-by-hand -o wide
+sudo kubectl delete pod configmap-demo -n kube-by-hand
+sudo kubectl uncordon instabox-homelab-sandbox
+sudo kubectl drain instabox-homelab-sandbox \
+  --ignore-daemonsets \
+  --delete-emptydir-data \
+  --timeout=60s
+```
+
+A standalone Pod has no controller to recreate it after deletion. Do not use
+`--force` for this PDB exercise; delete the standalone Pod explicitly instead.
+
 Observe the node, Pods, and PDB:
 
 ```sh
